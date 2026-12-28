@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#04060f" />
+    <meta name="description" content="RouteGlobe — 무료 3D 지구본 여행 경로 애니메이션 스튜디오" />
+    <title>RouteGlobe — 3D 여행 경로 애니메이션</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body data-aspect="full">
+    <div id="app">
+      <div id="stage-wrap">
+        <div id="stage">
+          <canvas id="space-canvas"></canvas>
+          <div id="map"></div>
+          <canvas id="overlay-canvas"></canvas>
+        </div>
+      </div>
+
+      <header id="topbar">
+        <div class="brand">
+          <span class="brand-logo" id="brand-logo"></span>
+          <span class="brand-name">RouteGlobe</span>
+        </div>
+        <div class="title-wrap">
+          <input id="trip-title" type="text" maxlength="46" spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="top-actions">
+          <button id="btn-undo" class="icon-btn" title="실행 취소" aria-label="실행 취소"></button>
+          <button id="btn-trips" class="icon-btn" title="내 여행" aria-label="내 여행"></button>
+          <button id="btn-search" class="icon-btn" title="장소 검색" aria-label="장소 검색"></button>
+        </div>
+      </header>
+
+      <div id="search-panel" class="floating-panel" hidden>
+        <div class="search-row">
+          <span class="search-ico" id="search-ico"></span>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="도시·장소 검색 (예: 도쿄, Paris)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="search-close" class="icon-btn small" aria-label="닫기"></button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+
+      <div id="fabs">
+        <button id="btn-fs" class="fab small" title="전체 화면 미리보기" aria-label="전체 화면 미리보기"></button>
+        <button id="btn-play" class="fab play" title="재생" aria-label="재생"></button>
+        <button id="btn-record" class="fab small rec" title="동영상 녹화" aria-label="동영상 녹화"></button>
+      </div>
+
+      <div id="timeline-bar">
+        <input id="scrubber" type="range" min="0" max="1000" value="0" step="1" aria-label="타임라인" />
+        <div class="timeline-info">
+          <span id="leg-caption">경로 미리보기</span>
+          <span id="timeline-time"></span>
+        </div>
+      </div>
+
+      <nav id="dock">
+        <button class="dock-btn active" data-tab="route">
+          <span class="dock-ico" data-ico="route"></span><span>경로</span>
+        </button>
+        <button class="dock-btn" data-tab="style">
+          <span class="dock-ico" data-ico="layers"></span><span>스타일</span>
+        </button>
+        <button class="dock-btn" data-tab="camera">
+          <span class="dock-ico" data-ico="videocam"></span><span>카메라</span>
+        </button>
+        <button class="dock-btn" data-tab="widgets">
+          <span class="dock-ico" data-ico="widgets"></span><span>위젯</span>
+        </button>
+        <button class="dock-btn" data-tab="export">
+          <span class="dock-ico" data-ico="download"></span><span>내보내기</span>
+        </button>
+      </nav>
+
+      <section id="sheet" class="sheet" hidden>
+        <div class="sheet-head">
+          <div class="grab"></div>
+          <h2 id="sheet-title"></h2>
+          <button id="sheet-close" class="icon-btn small" aria-label="닫기"></button>
+        </div>
+        <div id="sheet-body"></div>
+      </section>
+
+      <div id="present-bar" hidden>
+        <button id="present-exit" class="icon-btn" aria-label="미리보기 종료"></button>
+        <button id="present-play" class="icon-btn" aria-label="재생/일시정지"></button>
+        <input id="present-scrubber" type="range" min="0" max="1000" value="0" step="1" aria-label="타임라인" />
+        <span id="present-time"></span>
+      </div>
+
+      <div id="rec-badge" hidden><span class="rec-dot"></span>REC <span id="rec-time">0:00</span></div>
+      <div id="toast" class="toast" hidden></div>
+      <div id="modal-root" class="modal-root" hidden>
+        <div class="modal-card" id="modal-card"></div>
+      </div>
+      <input id="file-input" type="file" hidden />
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
