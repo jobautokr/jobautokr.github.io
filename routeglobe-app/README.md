@@ -45,7 +45,13 @@
 ## 저장소 구조
 - `routeglobe/` — 빌드된 웹 프로토타입 (GitHub Pages: `/routeglobe/`)
 - `routeglobe-app/` — 앱 소스 (Vite + TypeScript + MapLibre GL JS + Capacitor Android)
-- `.github/workflows/routeglobe-apk.yml` — GitHub Actions APK 빌드 & Release 배포
+- `routeglobe-app/build-apk.workflow.yml` — GitHub Actions APK 자동 빌드 워크플로 (아래 안내대로 `.github/workflows/routeglobe-apk.yml`로 복사하면 매 push마다 APK 자동 빌드 & Release)
+
+## APK 자동 빌드(GitHub Actions) 켜기
+현재 GitHub 연결 토큰에 `workflows` 권한이 없어 워크플로 파일을 저장소에 자동으로 넣지 못했어요. GitHub 웹에서
+`routeglobe-app/build-apk.workflow.yml` 내용을 새 파일 `.github/workflows/routeglobe-apk.yml`로 추가(또는 Pickle GitHub 연결에서 Actions 권한 허용)하면
+main에 push할 때마다 `RouteGlobe-v1.0.0.apk`가 자동 빌드되어 Releases에 올라갑니다.
+빌드 환경: Node 24 · JDK 21 · Android SDK Platform 37.0 · Build-Tools 37.0.0 (`./gradlew assembleDebug`).
 
 ## 기술 스택
 - Vite + TypeScript + MapLibre GL JS v6 (`projection: globe`, atmosphere, raster basemaps)
